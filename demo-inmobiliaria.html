@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altos del Paraná Propiedades · Gran Rosario (demo)</title>
+<meta name="description" content="Demo: inmobiliaria ficticia de Gran Rosario. Venta, alquiler, tasaciones y administración de casas y departamentos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=70">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0F12;--bg2:#15171C;--line:rgba(255,255,255,.08);--text:#ECEAE6;--muted:#9A9890;--gold:#C8A96A;--wa:#25D366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.15}
+.wrap{width:min(1200px,92%);margin:0 auto}
+section{padding:110px 0}
+.eyebrow{color:var(--gold);font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;margin-bottom:14px}
+.title{font-size:clamp(2rem,4vw,3rem);margin-bottom:14px}
+.lead{color:var(--muted);max-width:560px}
+svg.i{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+
+/* franja demo */
+.demo-bar{position:fixed;top:0;left:0;right:0;z-index:60;height:28px;display:grid;place-items:center;background:#000;color:var(--muted);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+
+/* menú */
+.nav{position:fixed;top:28px;left:0;right:0;z-index:50;background:rgba(14,15,18,.55);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:"Playfair Display",serif;font-size:1.3rem;letter-spacing:.02em}
+.logo span{color:var(--gold)}
+.links{display:flex;gap:34px;font-size:.9rem;color:#cfccc5}
+.links a{position:relative;transition:color .3s}
+.links a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;font-weight:500;font-size:.9rem;transition:all .35s}
+.btn-gold{background:var(--gold);color:#16130c}
+.btn-gold:hover{background:#d8bc84;transform:translateY(-2px)}
+.btn-line{border:1px solid rgba(200,169,106,.5);color:var(--gold)}
+.btn-line:hover{background:rgba(200,169,106,.1)}
+.burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
+.burger span{display:block;width:24px;height:1.5px;background:var(--text);margin:6px auto;transition:.3s}
+
+/* portada */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:160px 0 80px;background:url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=70") center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,18,.55) 0%,rgba(14,15,18,.35) 40%,rgba(14,15,18,.95) 100%),linear-gradient(90deg,rgba(14,15,18,.7),transparent 70%)}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(2.6rem,6.5vw,5.2rem);max-width:780px;margin-bottom:20px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:#d6d3cc;max-width:520px;font-size:1.08rem;margin-bottom:44px}
+.search{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:10px;align-items:end;max-width:900px;padding:14px;border-radius:20px;background:rgba(20,21,26,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+.toggle{display:flex;background:rgba(255,255,255,.05);border-radius:12px;padding:4px}
+.toggle button{border:0;background:none;color:var(--muted);padding:12px 18px;border-radius:9px;font:500 .88rem Inter;cursor:pointer;transition:.3s}
+.toggle button.on{background:var(--gold);color:#16130c}
+.field label{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px 4px}
+.field select{width:100%;appearance:none;background:rgba(255,255,255,.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23C8A96A' stroke-width='1.5'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line);color:var(--text);padding:12px 36px 12px 14px;border-radius:11px;font:400 .92rem Inter;cursor:pointer}
+.field select option{background:var(--bg2)}
+.search .btn{border:0;cursor:pointer;height:46px;border-radius:11px}
+
+/* propiedades */
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:54px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,border-color .5s}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -25px rgba(0,0,0,.85);border-color:rgba(200,169,106,.35)}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.06)}
+.tag{position:absolute;top:14px;left:14px;padding:5px 12px;border-radius:999px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(14,15,18,.7);backdrop-filter:blur(8px);color:var(--gold);border:1px solid rgba(200,169,106,.3)}
+.card .body{padding:22px 22px 24px}
+.price{font-family:"Playfair Display",serif;font-size:1.55rem;margin-bottom:2px}
+.price small{font:400 .8rem Inter;color:var(--muted)}
+.hood{color:var(--muted);font-size:.9rem;margin-bottom:18px;display:flex;align-items:center;gap:6px}
+.hood svg{width:15px;height:15px}
+.specs{display:flex;gap:18px;padding-top:16px;border-top:1px solid var(--line);font-size:.85rem;color:#cfccc5}
+.specs span{display:flex;align-items:center;gap:7px}
+.specs svg{width:17px;height:17px}
+
+/* servicios */
+.services{background:var(--bg2);border-block:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:54px}
+.svc div{background:var(--bg2);padding:40px 30px;transition:background .4s}
+.svc div:hover{background:#1a1c22}
+.svc h3{font-size:1.35rem;margin:22px 0 10px}
+.svc p{color:var(--muted);font-size:.93rem}
+
+/* números */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.stats div{padding:20px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats strong{display:block;font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(2.4rem,5vw,3.8rem);color:var(--gold);line-height:1.1}
+.stats span{color:var(--muted);font-size:.92rem;letter-spacing:.04em}
+
+/* horarios */
+.hours{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.hours-box{border:1px solid var(--line);border-radius:var(--r);padding:12px 32px;background:var(--bg2)}
+.row{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row b{font-weight:500}
+.row span{color:var(--gold)}
+.row.off span{color:var(--muted)}
+.hours .btn{margin-top:30px}
+
+/* pie */
+footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:.9rem;color:var(--muted)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:50px}
+.foot h4{color:var(--text);font-weight:500;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
+.foot p{margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.foot svg{width:18px;height:18px;flex:none;margin-top:3px}
+.social{display:flex;gap:12px}
+.social a{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:.3s}
+.social a:hover{border-color:var(--gold)}
+.social svg{width:18px;height:18px;margin:0}
+.legal{border-top:1px solid var(--line);padding-top:26px;font-size:.8rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* whatsapp */
+.wa{position:fixed;right:22px;bottom:22px;z-index:70;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.55);transition:transform .3s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* animación al bajar */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* celular */
+@media (max-width:960px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .svc{grid-template-columns:repeat(2,1fr)}
+  .search{grid-template-columns:1fr 1fr}
+  .toggle,.search .btn{grid-column:1/-1}
+  .toggle button{flex:1}
+  .hours{grid-template-columns:1fr;gap:40px}
+}
+@media (max-width:760px){
+  section{padding:80px 0}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .links{position:fixed;top:100px;left:0;right:0;flex-direction:column;gap:0;background:rgba(14,15,18,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:10px 4%;transform:translateY(-12px);opacity:0;pointer-events:none;transition:.35s}
+  .links a{padding:16px 0;border-bottom:1px solid var(--line);font-size:1rem}
+  .links a:last-child{border:0}
+  .nav.open .links{opacity:1;transform:none;pointer-events:auto}
+  .nav.open .burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .nav.open .burger span:nth-child(2){opacity:0}
+  .nav.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .grid,.svc,.search,.stats,.foot{grid-template-columns:1fr}
+  .stats div{border-left:0;border-top:1px solid var(--line);padding:30px}
+  .stats div:first-child{border-top:0}
+  .hero{padding-top:140px}
+  .hours-box{padding:6px 22px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Demo · negocio ficticio</div>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="logo">Altos del Paraná <span>·</span></a>
+    <div class="links" id="links">
+      <a href="#propiedades">Propiedades</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#horarios">Contacto</a>
+    </div>
+    <a href="#horarios" class="btn btn-line">Tasá tu propiedad</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow rv">Altos del Paraná Propiedades</p>
+    <h1 class="rv">Tu próxima casa en <em>Gran Rosario</em></h1>
+    <p class="rv">Casas y departamentos seleccionados, con acompañamiento real de principio a fin.</p>
+    <form class="search rv" id="search">
+      <div class="toggle" role="group" aria-label="Operación">
+        <button type="button" class="on">Comprar</button>
+        <button type="button">Alquilar</button>
+      </div>
+      <div class="field">
+        <label for="tipo">Tipo de propiedad</label>
+        <select id="tipo"><option>Todas</option><option>Casa</option><option>Departamento</option><option>Dúplex</option><option>Terreno</option></select>
+      </div>
+      <div class="field">
+        <label for="precio">Precio hasta</label>
+        <select id="precio"><option>Sin límite</option><option>USD 80.000</option><option>USD 150.000</option><option>USD 250.000</option><option>USD 400.000</option></select>
+      </div>
+      <button class="btn btn-gold" type="submit">
+        <svg class="i" style="width:18px;height:18px;stroke:#16130c" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar
+      </button>
+    </form>
+  </div>
+</header>
+
+<!-- iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="area" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h5V4M20 15h-5v5"/></symbol>
+  <symbol id="bed" viewBox="0 0 24 24"><path d="M3 18V7M3 13h18v5M21 13v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="10.5" r="1.5"/></symbol>
+  <symbol id="bath" viewBox="0 0 24 24"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></symbol>
+</svg>
+
+<section id="propiedades">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv">
+        <p class="eyebrow">Selección</p>
+        <h2 class="title">Propiedades destacadas</h2>
+        <p class="lead">Una muestra de lo que tenemos hoy. Consultanos y te armamos una búsqueda a medida.</p>
+      </div>
+      <a href="#horarios" class="btn btn-line rv">Ver todas</a>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="servicios" class="services">
+  <div class="wrap">
+    <p class="eyebrow rv">Qué hacemos</p>
+    <h2 class="title rv">Todo lo que tu propiedad necesita</h2>
+    <div class="svc">
+      <div class="rv"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><h3>Venta</h3><p>Fotos profesionales, difusión y negociación para vender al mejor valor.</p></div>
+      <div class="rv"><svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg><h3>Alquiler</h3><p>Inquilinos verificados, contratos claros y garantías revisadas.</p></div>
+      <div class="rv"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h16M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/></svg><h3>Tasaciones</h3><p>Valor de mercado real, con comparables de la zona. Sin cargo.</p></div>
+      <div class="rv"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><h3>Administración</h3><p>Cobros, mantenimiento y rendiciones mensuales. Vos te despreocupás.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="wrap stats">
+    <div class="rv"><strong>+15 años</strong><span>en el mercado de Gran Rosario</span></div>
+    <div class="rv"><strong>+300</strong><span>operaciones concretadas</span></div>
+    <div class="rv"><strong>Sin cargo</strong><span>tasación de tu propiedad</span></div>
+  </div>
+</section>
+
+<section id="horarios" class="services">
+  <div class="wrap hours">
+    <div class="rv">
+      <p class="eyebrow">Visitanos</p>
+      <h2 class="title">Horarios de atención</h2>
+      <p class="lead">Coordinamos visitas fuera de horario con cita previa. Escribinos y te respondemos en el día.</p>
+      <a class="btn btn-gold wa-link" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </div>
+    <div class="hours-box rv">
+      <div class="row"><b>Lunes a viernes</b><span>9:00 – 18:00</span></div>
+      <div class="row"><b>Sábados</b><span>9:00 – 13:00</span></div>
+      <div class="row off"><b>Domingos y feriados</b><span>Cerrado</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#" class="logo" style="display:block;margin-bottom:16px">Altos del Paraná <span>·</span></a>
+        <p>Venta, alquiler, tasaciones y administración de propiedades en Gran Rosario.</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p><svg class="i"><use href="#pin"/></svg>Av. Ficticia 1234, Gran Rosario, Santa Fe</p>
+        <p><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>hola@altosdelparana.demo</p>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <div class="social">
+          <a href="#" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg class="i" viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="y"></span> Altos del Paraná Propiedades</span>
+      <span>Sitio de demostración: negocio, propiedades, precios y datos ficticios.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa wa-link" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4l-4.5 1.1z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a4.5 4.5 0 0 1-2.3-2.3l.8-1-1-2L9 8.5z"/></svg>
+</a>
+
+<script>
+const IMG = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=65`;
+const props = [
+  {op:"Venta",img:"photo-1600585154340-be6161a56a0c",price:"USD 285.000",hood:"Fisherton, Rosario",m2:240,dorm:4,bano:3},
+  {op:"Venta",img:"photo-1502672260266-1c1ef2d93688",price:"USD 118.000",hood:"Puerto Norte, Rosario",m2:78,dorm:2,bano:1},
+  {op:"Alquiler",img:"photo-1600607687939-ce8a6c25118c",price:"$ 950.000",per:"/mes",hood:"Funes",m2:180,dorm:3,bano:2},
+  {op:"Venta",img:"photo-1613490493576-7fde63acd811",price:"USD 420.000",hood:"Kentucky, Funes",m2:320,dorm:4,bano:4},
+  {op:"Alquiler",img:"photo-1522708323590-d24dbb6b0267",price:"$ 620.000",per:"/mes",hood:"Centro, Rosario",m2:55,dorm:1,bano:1},
+  {op:"Venta",img:"photo-1564013799919-ab600027ffc6",price:"USD 198.000",hood:"Roldán",m2:165,dorm:3,bano:2}
+];
+const ic = id => `<svg class="i"><use href="#${id}"/></svg>`;
+document.getElementById("grid").innerHTML = props.map((p,i)=>`
+  <article class="card rv" style="transition-delay:${(i%3)*90}ms">
+    <div class="ph"><img src="${IMG(p.img)}" alt="Propiedad en ${p.hood}" loading="lazy" decoding="async" width="800" height="600"><span class="tag">${p.op}</span></div>
+    <div class="body">
+      <div class="price">${p.price}${p.per?` <small>${p.per}</small>`:""}</div>
+      <div class="hood">${ic("pin")}${p.hood}</div>
+      <div class="specs"><span>${ic("area")}${p.m2} m²</span><span>${ic("bed")}${p.dorm} dorm.</span><span>${ic("bath")}${p.bano} ${p.bano>1?"baños":"baño"}</span></div>
+    </div>
+  </article>`).join("");
+
+// WhatsApp
+const wa = "https://wa.me/5493410000000?text=" + encodeURIComponent("Hola, vi su web y quiero consultar por una propiedad");
+document.querySelectorAll(".wa-link").forEach(a=>a.href=wa);
+
+// Menú hamburguesa
+const nav=document.getElementById("nav"), burger=document.getElementById("burger");
+burger.onclick=()=>{const o=nav.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
+document.querySelectorAll("#links a").forEach(a=>a.onclick=()=>{nav.classList.remove("open");burger.setAttribute("aria-expanded",false)});
+
+// Comprar / Alquilar
+const tg=document.querySelectorAll(".toggle button");
+tg.forEach(b=>b.onclick=()=>{tg.forEach(x=>x.classList.remove("on"));b.classList.add("on")});
+document.getElementById("search").onsubmit=e=>{e.preventDefault();document.getElementById("propiedades").scrollIntoView()};
+
+// Aparecer al bajar
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -40px"});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+document.getElementById("y").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
